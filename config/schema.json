@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "active": {
+      "type": ["string", "null"],
+      "description": "Currently active topic ID"
+    },
+    "topics": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9-]+$": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["simple", "project"],
+              "description": "Topic type"
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "description": "ISO timestamp of creation"
+            },
+            "status": {
+              "type": "string",
+              "enum": ["in-progress", "planning", "complete", "closed"],
+              "description": "Current status"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of note strings"
+            },
+            "warRoomId": {
+              "type": ["string", "null"],
+              "description": "Associated War Room ID (projects only)"
+            },
+            "projectDir": {
+              "type": "string",
+              "description": "Project directory path (projects only)"
+            },
+            "repos": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Associated git repositories (projects only)"
+            },
+            "sessions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "War Room session IDs (projects only)"
+            },
+            "closed": {
+              "type": "string",
+              "format": "date-time",
+              "description": "ISO timestamp when closed (optional)"
+            }
+          },
+          "required": ["type", "created", "status", "notes"],
+          "if": {
+            "properties": {
+              "type": {
+                "const": "project"
+              }
+            }
+          },
+          "then": {
+            "required": ["warRoomId", "projectDir", "repos", "sessions"]
+          }
+        }
+      },
+      "description": "Map of topic IDs to topic objects"
+    }
+  },
+  "required": ["active", "topics"]
+}

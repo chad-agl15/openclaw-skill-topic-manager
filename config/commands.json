@@ -1,0 +1,69 @@
+{
+  "commands": {
+    "topic": {
+      "command": ["python3", "skills/topic-manager-v2/handler.py"],
+      "description": "Topic management with context isolation",
+      "usage": "<action> [name] [text...]",
+      "telegram": true,
+      "examples": [
+        "/topic new api-discussion",
+        "/topic project user-auth",
+        "/topic switch api-discussion",
+        "/topic list",
+        "/topic status",
+        "/topic note Updated requirements based on feedback",
+        "/topic promote api-discussion",
+        "/topic close api-discussion",
+        "/topic delete old-topic"
+      ]
+    }
+  },
+  "aliases": {
+    "topics": {
+      "command": ["python3", "skills/topic-manager-v2/handler.py", "list"],
+      "description": "List all topics"
+    },
+    "topic-status": {
+      "command": ["python3", "skills/topic-manager-v2/handler.py", "status"],
+      "description": "Show current topic status"
+    }
+  },
+  "telegram_commands": {
+    "topic_new": {
+      "pattern": "/topic new (.+)",
+      "handler": "new $1"
+    },
+    "topic_project": {
+      "pattern": "/topic project (.+)",
+      "handler": "project $1"
+    },
+    "topic_switch": {
+      "pattern": "/topic switch (.+)",
+      "handler": "switch $1"
+    },
+    "topic_list": {
+      "pattern": "/topic list",
+      "handler": "list"
+    },
+    "topic_status": {
+      "pattern": "/topic status(?: (.+))?",
+      "handler": "status $1"
+    },
+    "topic_note": {
+      "pattern": "/topic note (.+)",
+      "handler": "note $1"
+    },
+    "topic_promote": {
+      "pattern": "/topic promote (.+)",
+      "handler": "promote $1"
+    },
+    "topic_close": {
+      "pattern": "/topic close (.+)",
+      "handler": "close $1"
+    },
+    "topic_delete": {
+      "pattern": "/topic delete (.+)",
+      "handler": "delete $1"
+    }
+  }
+}
